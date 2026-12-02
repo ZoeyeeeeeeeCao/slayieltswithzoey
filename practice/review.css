@@ -1,0 +1,10 @@
+#answer-review{position:fixed;z-index:900;right:20px;bottom:78px;width:min(470px,calc(100vw - 32px));max-height:58vh;background:#fffdf9;color:#32252a;border:1px solid #d8c9cc;border-radius:14px;box-shadow:0 12px 50px #30132030;display:flex;flex-direction:column;font-family:Arial,"Microsoft YaHei",sans-serif}
+#answer-review[hidden]{display:none}
+#answer-review header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid #eee4e4;flex:none;background:#fff5f7;color:#482630;border-radius:14px 14px 0 0}
+#answer-review header small{font-size:12px;color:#6d515a}#answer-review h2{font-size:20px;margin:4px 0 0}
+#review-close{border:0;background:#f3e9eb;border-radius:50%;width:34px;height:34px;font-size:24px;cursor:pointer;color:#663a4a}
+#answer-review .review-body{overflow:auto;padding:18px 20px;line-height:1.85;font-size:15px;overscroll-behavior:contain}
+#answer-review p{margin:12px 0}#answer-review .review-answer{background:#e8f6ee;padding:10px 14px;border-radius:8px;display:grid;gap:2px}#answer-review .review-answer span{font-size:13px;color:#5d6660}
+#answer-review details{padding:8px 12px;margin:12px 0}#answer-review summary{cursor:pointer;color:#774254}#answer-review blockquote{margin:10px 0;background:#f5f2ed;padding:12px;border-left:3px solid #5ba67e;font-size:14px}
+#answer-review footer{border-top:1px solid #eee4e4;margin-top:16px;padding-top:8px;font-size:12px;color:#7b6b70}#answer-review footer a{display:block;color:#784158;text-decoration:underline;text-underline-offset:3px}#answer-review .review-note{color:#75656a}
+@media(max-width:700px){#answer-review{right:12px;bottom:70px;max-height:45vh}#answer-review .review-body{font-size:14px;padding:12px 16px}}
