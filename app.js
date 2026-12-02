@@ -36,7 +36,7 @@ const origin=e=>"剑桥雅思 "+e.volume+" · Test "+e.test+" · Passage "+e.pas
 let selected=0, current=null, opener=null, revealed=false;
 function go(n){ if(selected===n)return; history.pushState(null,"","#lesson-1/type-"+n); render(); }
 $("lesson-select").addEventListener("change",()=>{
-  $("enter-course").href=$("lesson-select").value==="2"?"#lesson-2":"#lesson-1/type-0";
+  $("enter-course").href=$("lesson-select").value==="3"?"#lesson-3":$("lesson-select").value==="2"?"#lesson-2":"#lesson-1/type-0";
 });
 function renderKeywordTips(lesson){
   const rows=[
@@ -66,14 +66,15 @@ function render(){
   const lessonTwoMatch=location.hash.match(/^#lesson-2(?:\/(judgment|heading|fenjue))?$/);
   const lessonTwo=Boolean(lessonTwoMatch);
   const lessonTwoSection=lessonTwoMatch?.[1]||"judgment";
-  const inCourse=Boolean(match)||lessonTwo;
+  const lessonThree=location.hash==="#lesson-3";
+  const inCourse=Boolean(match)||lessonTwo||lessonThree;
   selected=match && topics[Number(match[1])]?Number(match[1]):0;
   if (!$("practice").hidden) closeExample(false);
   $("welcome").hidden = inCourse;
   $("course").hidden = !inCourse;
   if(inCourse){
-    $("lesson-select").value=lessonTwo?"2":"1";
-    $("enter-course").href=lessonTwo?"#lesson-2":"#lesson-1/type-0";
+    $("lesson-select").value=lessonThree?"3":lessonTwo?"2":"1";
+    $("enter-course").href=lessonThree?"#lesson-3":lessonTwo?"#lesson-2":"#lesson-1/type-0";
   }
   document.querySelector(".page-title").textContent=lessonTwo?"Lesson 2 · 阅读核心点与焚决":"Lesson 1 · 雅思阅读题型与解法";
   $("tabs").hidden=false;
@@ -83,6 +84,18 @@ function render(){
   page.querySelector(":scope > .ink-layer")?.remove();
   pen.attach(page, lessonTwo ? "lesson-two-" + lessonTwoSection : match ? "lesson-" + selected : "welcome");
   if (!inCourse) return;
+  if(lessonThree){
+    document.querySelector('.page-title').textContent='Lesson 3 · 阅读练习';
+    $('tabs').hidden=true;$('subtypes').closest('aside').hidden=true;
+    $('lesson').parentElement.classList.add('basics');
+    const host=$('lesson');host.replaceChildren(node('p','practice-index-intro','选择一篇文章，开始阅读练习。'));
+    const grid=node('div','lesson-three-grid');
+    for(let i=1;i<=6;i++){
+      const card=node('article','practice-index-row');card.append(node('h3','practice-index-label','题目'+['一','二','三','四','五','六'][i-1]));
+      card.append(node('p','',i===1?'The Voynich Manuscript':i===2?'Some views on the use of headphones':i===3?'The Importance of Law':i===4?'The Fascinating World of Attine Ants':i===5?'Should we stop eating meat?':'Volcanoes — earth-shattering news'));
+      if(i<=6){const link=node('a','primary','开始练习');link.href=i===1?'./practice/voynich.html':i===2?'./practice/headphones.html':i===3?'./practice/law.html':i===4?'./practice/ants.html':i===5?'./practice/meat.html':'./practice/volcanoes.html';card.append(link);}else{const button=node('button','','尚未添加');button.disabled=true;card.append(button);}grid.append(card);
+    }host.append(grid);return;
+  }
   if(lessonTwo){
     $("subtypes").closest("aside").hidden=true;
     $("lesson").parentElement.classList.add("basics");
