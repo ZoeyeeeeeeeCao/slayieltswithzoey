@@ -36,7 +36,8 @@ const origin=e=>"剑桥雅思 "+e.volume+" · Test "+e.test+" · Passage "+e.pas
 let selected=0, current=null, opener=null, revealed=false;
 function go(n){ if(selected===n)return; history.pushState(null,"","#lesson-1/type-"+n); render(); }
 $("lesson-select").addEventListener("change",()=>{
-  $("enter-course").href=$("lesson-select").value==="3"?"#lesson-3":$("lesson-select").value==="2"?"#lesson-2":"#lesson-1/type-0";
+  const lessonNumber=$("lesson-select").value;
+  $("enter-course").href=lessonNumber==="1"?"#lesson-1/type-0":"#lesson-"+lessonNumber;
 });
 function renderKeywordTips(lesson){
   const rows=[
@@ -67,23 +68,36 @@ function render(){
   const lessonTwo=Boolean(lessonTwoMatch);
   const lessonTwoSection=lessonTwoMatch?.[1]||"judgment";
   const lessonThree=location.hash==="#lesson-3";
-  const inCourse=Boolean(match)||lessonTwo||lessonThree;
+  const lessonFourMatch=location.hash.match(/^#lesson-4(?:\/(grammar-\d{2}))?$/);
+  const lessonFour=Boolean(lessonFourMatch);
+  const lessonFourSection=lessonFourModules.some(module=>module.id===lessonFourMatch?.[1])?lessonFourMatch[1]:'overview';
+  const inCourse=Boolean(match)||lessonTwo||lessonThree||lessonFour;
   selected=match && topics[Number(match[1])]?Number(match[1]):0;
   if (!$("practice").hidden) closeExample(false);
   $("welcome").hidden = inCourse;
   $("course").hidden = !inCourse;
   if(inCourse){
-    $("lesson-select").value=lessonThree?"3":lessonTwo?"2":"1";
-    $("enter-course").href=lessonThree?"#lesson-3":lessonTwo?"#lesson-2":"#lesson-1/type-0";
+    $("lesson-select").value=lessonFour?"4":lessonThree?"3":lessonTwo?"2":"1";
+    $("enter-course").href=lessonFour?"#lesson-4":lessonThree?"#lesson-3":lessonTwo?"#lesson-2":"#lesson-1/type-0";
   }
   document.querySelector(".page-title").textContent=lessonTwo?"Lesson 2 · 阅读核心点与焚决":"Lesson 1 · 雅思阅读题型与解法";
   $("tabs").hidden=false;
   $("tabs").classList.toggle("lesson-two-tabs",lessonTwo);
+  $("tabs").classList.toggle("lesson-four-tabs",lessonFour);
   $("lesson").classList.toggle("lesson-two",lessonTwo);
+  $("lesson").classList.toggle("lesson-four",lessonFour);
   const page = $("page-surface");
   page.querySelector(":scope > .ink-layer")?.remove();
-  pen.attach(page, lessonTwo ? "lesson-two-" + lessonTwoSection : match ? "lesson-" + selected : "welcome");
+  pen.attach(page, lessonFour ? "lesson-four-"+lessonFourSection : lessonTwo ? "lesson-two-" + lessonTwoSection : match ? "lesson-" + selected : "welcome");
   if (!inCourse) return;
+  if(lessonFour){
+    document.querySelector('.page-title').textContent='Lesson 4 · 长难句分析';
+    $('tabs').hidden=false;
+    $('subtypes').closest('aside').hidden=true;
+    $('lesson').parentElement.classList.add('basics');
+    renderLessonFour(lessonFourSection);
+    return;
+  }
   if(lessonThree){
     document.querySelector('.page-title').textContent='Lesson 3 · 阅读练习';
     $('tabs').hidden=true;$('subtypes').closest('aside').hidden=true;
@@ -133,6 +147,92 @@ function render(){
     b.onclick=()=>openExample(e,b);foot.append(node("span","",origin(e)),b);card.append(foot);lesson.append(card);
   });
 
+}
+function renderLessonFour(section){
+  const lesson=$('lesson');
+  const shortLabels=['介词短语','并列结构','-ing定语','-ed定语','-ing状语','-ed状语','目的不定式','-ing主语','定语从句','宾语从句','主语从句','表语从句','同位语从句','状语从句','同位语／插入语','with结构','比较结构','强调句','倒装','省略'];
+  const href=id=>id==='overview'?'#lesson-4':'#lesson-4/'+id;
+  const navigate=(event,id)=>{
+    if(event&&(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0))return;
+    event?.preventDefault();
+    if(section===id)return;
+    history.pushState(null,'',href(id));render();window.scrollTo(0,0);
+  };
+  const sections=[{id:'overview',label:'方法与目录',title:'方法与语法目录'},...lessonFourModules.map((module,i)=>({id:module.id,label:pad(i+1)+' '+shortLabels[i],title:module.title}))];
+  const controls=node('div','lesson-four-controls');
+  const label=node('label','','切换模块');label.htmlFor='lesson-four-select';
+  const select=node('select','');select.id='lesson-four-select';
+  sections.forEach(item=>select.append(new Option(item.id==='overview'?item.title:item.id.slice(-2)+'. '+item.title,item.id)));
+  select.value=section;select.onchange=()=>navigate(null,select.value);
+  controls.append(label,select);
+  const navigation=node('nav','lesson-four-tab-list');navigation.setAttribute('aria-label','第四课标签页');
+  sections.forEach(item=>{
+    const link=node('a','tab'+(section===item.id?' active':''),item.label);
+    link.href=href(item.id);link.title=item.title;
+    if(section===item.id)link.setAttribute('aria-current','page');
+    link.onclick=event=>navigate(event,item.id);navigation.append(link);
+  });
+  $('tabs').replaceChildren(controls,navigation);
+  const activeTab=navigation.querySelector('[aria-current="page"]');
+  if(navigation.scrollWidth>navigation.clientWidth)navigation.scrollLeft=Math.max(0,activeTab.offsetLeft-12);
+  if(section!=='overview'){
+    const index=lessonFourModules.findIndex(module=>module.id===section),module=lessonFourModules[index];
+    const page=node('section','lesson-four-module');page.id='lesson-four-'+module.id;
+    const heading=node('h2','',pad(index+1)+'. '+module.title);
+    heading.id=page.id+'-title';page.setAttribute('aria-labelledby',heading.id);page.append(heading);
+    module.sentences.forEach((sentence,j)=>{
+      const item=node('article','lesson-four-sentence');item.dataset.sentenceId=module.id+'-'+j;
+      const text=node('p','',sentence);text.lang='en';
+      const source=node('a','lesson-four-source',module.sources[j].label);
+      source.href=module.sources[j].href;source.target='_blank';source.rel='noopener';
+      source.setAttribute('aria-label','查看原文出处：'+module.sources[j].label);
+      item.append(node('h3','',j===0?'示范例句':'练习'+j),source,text);page.append(item);
+    });
+    const footer=node('nav','lesson-four-pagination');footer.setAttribute('aria-label','模块翻页');
+    const destinations=[['overview','返回语法目录']];
+    if(index>0)destinations.push([lessonFourModules[index-1].id,'← 上一模块']);
+    if(index<lessonFourModules.length-1)destinations.push([lessonFourModules[index+1].id,'下一模块 →']);
+    destinations.forEach(([id,text])=>{const link=node('a','lesson-four-back',text);link.href=href(id);link.onclick=event=>navigate(event,id);footer.append(link);});
+    lesson.replaceChildren(page,footer);return;
+  }
+  const method=node('section','lesson-four-method');
+  const title=node('p','lesson-four-motto');
+  title.append('方法：',node('strong','','一抓主干，二看逻辑（修饰），三整合句意。'));
+  const steps=node('ol','strategy-steps');
+  [
+    ['抓主干：','标出主句的主语、限定谓语及必要的宾语／表语；有从句再给从句找主干。'],
+    ['看逻辑（修饰）：','给修饰成分画边界和箭头；说清“修饰谁”“谁发出动作”“哪两部分是什么关系”。'],
+    ['整合句意：','完整复述，保留否定、范围、比较、时间、数量和推测语气，不自行增加因果或结论。']
+  ].forEach(([label,text])=>{
+    const li=node('li','');li.append(node('strong','',label),text);steps.append(li);
+  });
+  method.append(title,steps);
+  lesson.replaceChildren(method,node('h2','keywords-title','四种分词结构先分清'));
+  const table=node('table','lesson-four-table');
+  const head=node('thead',''),header=node('tr','');
+  ['结构','核心问题','本课例子'].forEach(text=>{const th=node('th','',text);th.scope='col';header.append(th);});
+  head.append(header);table.append(head);
+  const body=node('tbody','');
+  [
+    ['名词 + doing','哪个名词在做／具有这个动作关系？','dolls representing characters'],
+    ['名词 + done','哪个名词被怎样处理？','coconuts discovered…'],
+    ['doing…, 主句／主句, doing…','它补充谁的动作或整件事的什么结果？','proving…，Perkin saw…'],
+    ['done…, 主句','主句主语处于什么被动关系或背景？','Built…，it became…']
+  ].forEach(row=>{
+    const tr=node('tr','');row.forEach((text,i)=>{const cell=node(i===0?'th':'td','',text);if(i===0)cell.scope='row';if(i===2)cell.lang='en';tr.append(cell);});body.append(tr);
+  });
+  table.append(body);lesson.append(table);
+  const directory=node('nav','lesson-four-directory');
+  directory.id='lesson-four-directory';directory.setAttribute('aria-label','语法模块目录');
+  directory.append(node('h2','keywords-title','语法模块目录'));
+  const list=node('ol','lesson-four-index');
+  lessonFourModules.forEach((module,i)=>{
+    const item=node('li',''),button=node('a','lesson-four-jump');
+    button.append(node('span','',pad(i+1)),node('span','',module.title));
+    button.href=href(module.id);button.onclick=event=>navigate(event,module.id);
+    item.append(button);list.append(item);
+  });
+  directory.append(list);lesson.append(directory);
 }
 function renderLessonTwo(section){
   const sections=[['judgment','判断','判断题核心点'],['heading','匹配题','匹配题核心点'],['fenjue','焚决','焚决']];
