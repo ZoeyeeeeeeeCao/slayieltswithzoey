@@ -560,3 +560,124 @@ const lessonFourModules = [
     ]
   }
 ];
+
+lessonFourModules.push({
+  "id": "grammar-21",
+  "title": "综合大练习 · 10 句剑雅长难句",
+  "sentences": [
+    "His numerous photographs of city life revealed in street scenes, houses, and markets are alive with human activity, and although his favourite subject was landscape he usually composed his scenes around such human pursuits as farming the land, cutting ice on a river, or sailing down a woodland stream.",
+    "We might be composing a message to a friend who we have to let down, or putting together an important report for college or work; we're doing our best to avoid doing the job at hand, but deep down we know that we should just be getting on with it.",
+    "While it is true that television documentaries are becoming ever more detailed and impressive, and many natural history specimens are on display in museums, there really is nothing to compare with seeing a living creature in the flesh, hearing it, smelling it, watching what it does and having the time to absorb details.",
+    "You only have to look at other primates — such as the capuchin monkeys who rub themselves with toxin-oozing millipedes to deter mosquitoes, or the chimpanzees who use noxious forest plants to rid themselves of intestinal parasites — to realise that our ancient ancestors too probably had a basic grasp of medicine.",
+    "He and his team have worked on hybrid buildings in the harsh climates of Beijing and Chicago — built with natural ventilation assisted by back-up air conditioning — which, surprisingly perhaps, can be switched off more than half the time on milder days and during the spring and autumn.",
+    "The aims of these early grammarians were threefold: (a) they wanted to codify the principles of their languages, to show that there was a system beneath the apparent chaos of usage; (b) they wanted a means of settling disputes over usage, and (c) they wanted to point out what they felt to be common errors, in order to ‘improve’ the language.",
+    "The Hamiltonian view, which is similar to the Platonic view, is that people are born with different levels of intelligence and that those who are less intelligent need the good offices of the more intelligent to keep them in line, whether they are called government officials or, in Plato’s term, philosopher-kings.",
+    "Lucas also points out that ‘the substance of HRM practices does not appear to be designed to foster constructive relations with employees or to represent a managerial approach that enables developing and drawing out the full potential of people, even though employees may be broadly satisfied with many aspects of their work’ (Lucas, 2002).",
+    "In other words, the life form we are looking for may well have two green heads and seven fingers, but it will nevertheless resemble us in that it should communicate with its fellows, be interested in the Universe, live on a planet orbiting a star like our Sun, and perhaps most restrictively, have a chemistry, like us, based on carbon and water.",
+    "However, when we look at the 100 billion stars in our galaxy (the milky way), and 100 billion galaxies in the observable Universe, it seems inconceivable that at least one of these planets does not have a life form on it: in fact, the best educated guess we can make, using the little we do know about the conditions for carbon-based life, leads us to estimate that perhaps one in 100,000 stars might have a life-bearing planet orbiting it."
+  ],
+  "sources": [
+    {
+      "label": "C14 T2 P1 · Alexander Henderson · 原书PDF39",
+      "href": "./lesson4-practice.pdf#page=1"
+    },
+    {
+      "label": "C20 T2 P2 · Procrastination · 原书PDF52",
+      "href": "./lesson4-practice.pdf#page=2"
+    },
+    {
+      "label": "C14 T4 P2 · Why zoos are good · 原书PDF86",
+      "href": "./lesson4-practice.pdf#page=3"
+    },
+    {
+      "label": "C14 T3 P2 · Saving bugs to find new drugs · 原书PDF63",
+      "href": "./lesson4-practice.pdf#page=4"
+    },
+    {
+      "label": "C14 T2 P2 · Back to the future of skyscraper design · 原书PDF43",
+      "href": "./lesson4-practice.pdf#page=5"
+    },
+    {
+      "label": "C09 T3 P1 · Attitudes to Language · 原书PDF65",
+      "href": "./lesson4-practice.pdf#page=6"
+    },
+    {
+      "label": "C14 T3 P1 · The concept of intelligence · 原书PDF60",
+      "href": "./lesson4-practice.pdf#page=7"
+    },
+    {
+      "label": "C14 T1 P3 · Motivational factors and the hospitality industry · 原书PDF25",
+      "href": "./lesson4-practice.pdf#page=8"
+    },
+    {
+      "label": "C09 T1 P2 · Is there anybody out there? · 原书PDF14",
+      "href": "./lesson4-practice.pdf#page=9"
+    },
+    {
+      "label": "C09 T1 P2 · Is there anybody out there? · 原书PDF15",
+      "href": "./lesson4-practice.pdf#page=10"
+    }
+  ],
+  "drills": [
+    [
+      "revealed 和 are alive 哪个支撑前半句？although 的范围到哪里结束？",
+      "His numerous photographs … are alive with human activity, and … he usually composed his scenes around such human pursuits as …",
+      "revealed … 补充说明照片呈现的城市生活。although 引出的让步到 landscape 为止。风景是他偏爱的题材，人的活动却常是构图中心。",
+      "他拍了许多展现街景、房屋和市场等城市生活的照片，画面里处处可见人的活动，生气盎然。尽管他最爱拍风景，构图时却常围绕人的活动展开，比如耕地、在河上凿冰或沿林间小溪行船。"
+    ],
+    [
+      "let down 的对象是谁？最后的 it 指哪件事？",
+      "We might be composing … or putting together …  /  we’re doing our best to avoid …, but … we know that we should …",
+      "who 是 let down 的宾语，指那位朋友。or 连接两种任务，最后的 it 回指手头的任务。get on with it 在这里是赶快动手做。",
+      "也许我们正琢磨怎么给一位不得不让其失望的朋友写消息，或在准备一份学业或工作上的重要报告。我们想尽办法逃避手头的事，心里却清楚自己该赶紧动手了。"
+    ],
+    [
+      "作者承认了哪两点？nothing to compare with 后面列出的体验处于什么地位？",
+      "While …, there really is nothing to compare with seeing …, hearing …, smelling …, watching … and having …",
+      "While 引出两项让步。nothing to compare with 表示后面的体验无可比拟。watching what it does 是一个整体，what it does 是 watching 的宾语。",
+      "电视纪录片的确越来越细致、精彩，博物馆里也陈列着许多自然史标本。可亲眼见到活生生的动物，听它的声音，闻它的气味，观察它的行为，还有时间细细体会各种细节，这样的体验实在无可比拟。"
+    ],
+    [
+      "三个 to 分别是谁的目的或结果？作者对祖先的判断有多肯定？",
+      "You only have to look at other primates … to realise that our ancient ancestors too probably had a basic grasp of medicine.",
+      "先合上两道破折号。to deter 和 to rid 分别说明两种动物的目的，to realise 才接回 You only have to look。probably 保留推测。",
+      "只要看看其他灵长类动物，比如用分泌毒素的千足虫擦身驱蚊的卷尾猴，或用有毒的森林植物清除体内肠道寄生虫的黑猩猩，就会意识到，我们的远古祖先很可能也掌握了一些基本医药知识。"
+    ],
+    [
+      "which 指什么？more than half 限定的是什么量？",
+      "He and his team have worked on hybrid buildings …  /  [back-up air conditioning] can be switched off more than half the time …",
+      "从 switched off 反推能被关掉的设备。自然通风靠备用空调辅助，关闭的是空调。超过一半说的是特定时段内的时间占比，不能推到全年。",
+      "他和团队在气候严酷的北京和芝加哥参与设计混合通风建筑，采用自然通风，辅以备用空调。或许令人意外的是，在天气较温和的日子以及春秋两季，备用空调有一半以上的时间可以关闭。"
+    ],
+    [
+      "哪些动作算独立目标？to show 和 in order to ‘improve’ 各归哪一项？",
+      "The aims of these early grammarians were threefold.  /  They wanted to codify …, wanted a means … and wanted to point out …",
+      "数三次 they wanted。to show 解释第一项的目的，in order to ‘improve’ 解释第三项的目的。what they felt … 保留了语法学家自己的判断。",
+      "早期语法学家有三个目标。第一，把各自语言的规则编成体系，说明看似混乱的用法背后自有规律。第二，找到解决用法争议的办法。第三，指出他们认为常见的错误，以便“改进”语言。"
+    ],
+    [
+      "两个 that 是否同级？谁在约束谁？",
+      "The Hamiltonian view … is that people are born … and that those who are less intelligent need the good offices of the more intelligent …",
+      "两个 that 从句并列说明这一观点。those who … 是 need 的主语，them 回指这一群人。末尾两种称呼都指提供指导的人。注意作者在转述一种观点。",
+      "汉密尔顿式的观点与柏拉图的观点相似，认为人的智力水平生来有别，智力较低者需要智力较高者出面引导，才能守规矩，无论后者被称作政府官员，还是用柏拉图的话说，叫作哲人王。"
+    ],
+    [
+      "does not appear 覆盖几个目标？员工满意能否推翻作者的判断？",
+      "Lucas … points out that the substance of HRM practices does not appear to be designed to foster … or to represent …",
+      "否定延伸到 or 后的第二个不定式。even though 引出让步，谈的是员工感受。does not appear 还给判断留有余地。",
+      "卢卡斯还指出，尽管员工可能对工作的许多方面总体满意，但从实质看，这些人力资源管理做法似乎既无意与员工建立建设性的关系，也无意体现一种能培养并充分发挥人的潜力的管理方式。"
+    ],
+    [
+      "resemble us 的范围到哪里？最后的 based on 修饰什么？",
+      "The life form … may well have …, but it will nevertheless resemble us in that it should communicate …, be interested …, live … and … have …",
+      "in that 引出相似之处，should 统领四个并列动词。orbiting … 修饰 planet，based on … 越过 like us 修饰 chemistry。最后一条可能最限制搜索范围。",
+      "换句话说，我们寻找的生命体很可能有两个绿色的脑袋和七根手指，却仍会在以下方面与我们相似。它应该能与同类交流，对宇宙感兴趣，生活在绕着类似太阳的恒星运行的行星上，而且和我们一样，生命的化学基础是碳和水。最后一点或许是最严格的限制。"
+    ],
+    [
+      "前半句的否定容易引起什么歧义？十万分之一究竟以什么为分母？",
+      "It seems inconceivable that …  /  the best educated guess we can make … leads us to estimate that …",
+      "原文把 at least one 放在 does not have 前，字面容易读成“难以想象有哪怕一颗没有生命”。结合冒号后的低比例估计，语境强调宇宙之大，至少一颗有生命是合理推测。分母是恒星，perhaps 和 might 都表明这并非实测。",
+      "按上下文理解，考虑到银河系中有一千亿颗恒星，可观测宇宙中又有一千亿个星系，很难想象这么多行星竟无一拥有生命。事实上，凭我们对碳基生命所需条件的有限了解，能做出的最有根据的估计是，每十万颗恒星中或许有一颗有孕育生命的行星绕其运行。"
+    ]
+  ]
+});

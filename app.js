@@ -150,7 +150,7 @@ function render(){
 }
 function renderLessonFour(section){
   const lesson=$('lesson');
-  const shortLabels=['介词短语','并列结构','-ing定语','-ed定语','-ing状语','-ed状语','目的不定式','-ing主语','定语从句','宾语从句','主语从句','表语从句','同位语从句','状语从句','同位语／插入语','with结构','比较结构','强调句','倒装','省略'];
+  const shortLabels=['介词短语','并列结构','-ing定语','-ed定语','-ing状语','-ed状语','目的不定式','-ing主语','定语从句','宾语从句','主语从句','表语从句','同位语从句','状语从句','同位语／插入语','with结构','比较结构','强调句','倒装','省略','综合大练习'];
   const href=id=>id==='overview'?'#lesson-4':'#lesson-4/'+id;
   const navigate=(event,id)=>{
     if(event&&(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0))return;
@@ -180,13 +180,30 @@ function renderLessonFour(section){
     const page=node('section','lesson-four-module');page.id='lesson-four-'+module.id;
     const heading=node('h2','',pad(index+1)+'. '+module.title);
     heading.id=page.id+'-title';page.setAttribute('aria-labelledby',heading.id);page.append(heading);
+    if(module.drills)page.append(node('p','practice-guide','先读英文，圈出主干，按提示用自己的话复述整句。再展开解析，检查自己有没有读反逻辑或漏掉限定。'));
     module.sentences.forEach((sentence,j)=>{
       const item=node('article','lesson-four-sentence');item.dataset.sentenceId=module.id+'-'+j;
       const text=node('p','',sentence);text.lang='en';
       const source=node('a','lesson-four-source',module.sources[j].label);
       source.href=module.sources[j].href;source.target='_blank';source.rel='noopener';
       source.setAttribute('aria-label','查看原文出处：'+module.sources[j].label);
-      item.append(node('h3','',j===0?'示范例句':'练习'+j),source,text);page.append(item);
+      const drill=module.drills?.[j];
+      const words=sentence.split(/\s+/).filter(word=>/[a-z]/i.test(word)).length;
+      const title=drill?'练习 '+pad(j+1)+' / '+module.sentences.length+' · '+words+' 词':(j===0?'示范例句':'练习'+j);
+      item.append(node('h3','',title),source,text);
+      if(drill){
+        item.classList.add('practice-item');
+        text.style.maxWidth=Math.min(53,Math.max(37,sentence.length/8))+'em';
+        const review=node('details','practice-review');
+        review.append(node('summary','','查看解析'));
+        ['句子主干','易错点','整句理解'].forEach((label,k)=>{
+          const row=node('div','');
+          row.append(node('strong','',label),node('div','',drill[k+1]));
+          review.append(row);
+        });
+        item.append(node('div','practice-question',drill[0]),review);
+      }
+      page.append(item);
     });
     const footer=node('nav','lesson-four-pagination');footer.setAttribute('aria-label','模块翻页');
     const destinations=[['overview','返回语法目录']];
