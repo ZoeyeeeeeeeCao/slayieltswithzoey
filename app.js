@@ -71,14 +71,15 @@ function render(){
   const lessonFourMatch=location.hash.match(/^#lesson-4(?:\/(grammar-\d{2}))?$/);
   const lessonFour=Boolean(lessonFourMatch);
   const lessonFourSection=lessonFourModules.some(module=>module.id===lessonFourMatch?.[1])?lessonFourMatch[1]:'overview';
-  const inCourse=Boolean(match)||lessonTwo||lessonThree||lessonFour;
+  const lessonFive=location.hash==="#lesson-5";
+  const inCourse=lessonFive||Boolean(match)||lessonTwo||lessonThree||lessonFour;
   selected=match && topics[Number(match[1])]?Number(match[1]):0;
   if (!$("practice").hidden) closeExample(false);
   $("welcome").hidden = inCourse;
   $("course").hidden = !inCourse;
   if(inCourse){
-    $("lesson-select").value=lessonFour?"4":lessonThree?"3":lessonTwo?"2":"1";
-    $("enter-course").href=lessonFour?"#lesson-4":lessonThree?"#lesson-3":lessonTwo?"#lesson-2":"#lesson-1/type-0";
+    $("lesson-select").value=lessonFive?"5":lessonFour?"4":lessonThree?"3":lessonTwo?"2":"1";
+    $("enter-course").href=lessonFive?"#lesson-5":lessonFour?"#lesson-4":lessonThree?"#lesson-3":lessonTwo?"#lesson-2":"#lesson-1/type-0";
   }
   document.querySelector(".page-title").textContent=lessonTwo?"Lesson 2 · 阅读核心点与焚决":"Lesson 1 · 雅思阅读题型与解法";
   $("tabs").hidden=false;
@@ -96,6 +97,20 @@ function render(){
     $('subtypes').closest('aside').hidden=true;
     $('lesson').parentElement.classList.add('basics');
     renderLessonFour(lessonFourSection);
+    return;
+  }
+  if(lessonFive){
+    document.querySelector('.page-title').textContent='Lesson 5 · 阅读实战';
+    $('tabs').hidden=true;$('subtypes').closest('aside').hidden=true;
+    $('lesson').parentElement.classList.add('basics');
+    const grid=node('div','lesson-three-grid');
+    $('lesson').replaceChildren(node('p','practice-index-intro','选中文字即可高亮或记笔记。点底部题号，再点「答案句与解析」查看本题讲解。'),grid);
+    window.lessonFiveParts.forEach((p,i)=>{
+      const card=node('article','practice-index-row'),link=node('a','primary','开始练习');
+      link.href='./lesson5.html?part='+p.id;
+      card.append(node('h3','practice-index-label','练习 '+String(i+1).padStart(2,'0')),node('p','',p.label),link);
+      grid.append(card);
+    });
     return;
   }
   if(lessonThree){
